@@ -7,9 +7,9 @@ what each part builds; DECISIONS.md has the reasons.
 
 ## Now
 
-- Last step: 2.4 Stage 4 Feature loop, pass 2: the river carries the boat (this pull request).
-- Next step: 2.4's next pass: a fish that reaches the boat is caught.
-- Waiting on poclooker-lgtm: play the dev build and watch the distance count up, on a phone too, and merge this pull request.
+- Last step: 2.4 Stage 4 Feature loop, pass 3: catching fish (this pull request).
+- Next step: 2.4's next pass: a rock that reaches the boat costs a life.
+- Waiting on poclooker-lgtm: play the dev build and catch some fish, on a phone too, and merge this pull request.
 - Dev builds: https://hprewa.github.io/boat-cat/ lists every branch's build.
 - Runs: https://hprewa.github.io/boat-cat/evaluator/ has every CI run.
 - Prod: https://hprewa.itch.io/boat-cat serves 207537d, the hello world.
@@ -38,5 +38,6 @@ Status: in progress. Done when, and poclooker-lgtm's gate: PLAN.md.
 - [ ] 2.4 Stage 4 Feature loop: one mechanic a step, the next pending test each time; each pass adds its evidence line here, and the one that leaves nothing pending ticks it
   - Pass 1, pull request #6: "Holding `move_right` steers the boat right". `move_right` (the right arrow or D, or a finger or the mouse on the right half) steers the boat to the right edge, 1200, the same way and speed as left. steer_right passes and moves to `"tests"`; `stages.py feature-loop` passes: 4 of 10 mechanics built, the 6 pending fail at their checkpoints. Merged 2026-12-21 (75b0a75), with green CI.
   - A fix to stage 2's tests, its own step, pull request #8: play_web.js read `progress.distance === 0` at READY, which a browser, reading the state every few frames, misses once the river flows (pass 2's CI saw 87.5). It now takes a distance under one second of sailing, `progress.distance < progress.speed`; play_test.gd, which reads every frame, keeps 0. Merged 2026-12-21 (50282eb), with green CI.
-  - Pass 2, this pull request: "The river carries the boat downstream". During play, `progress.distance` rises by `progress.speed`, 10 metres a second, and the top line counts the metres. river_flow passes and moves to `"tests"`; `stages.py feature-loop` passes: 5 of 10 mechanics built, the 5 pending fail at their checkpoints.
+  - Pass 2, pull request #7: "The river carries the boat downstream". During play, `progress.distance` rises by `progress.speed`, 10 metres a second, and the top line counts the metres. river_flow passes and moves to `"tests"`; `stages.py feature-loop` passes: 5 of 10 mechanics built, the 5 pending fail at their checkpoints. Merged 2026-12-21 (681a08c), with green CI.
+  - Pass 3, this pull request: "A fish that reaches the boat is caught". One fish at a time floats down the river, at the river's speed (20 pixels a metre, so about 3 seconds from the top), from somewhere across it, `progress.next_fish_x`; at the boat's line it's caught if the boat is within 60 pixels, adding 1 to `progress.fish`, and either way the next one appears. catch_fish passes and moves to `"tests"`; `stages.py feature-loop` passes: 6 of 10 mechanics built, the 4 pending fail at their checkpoints.
 - [ ] 2.5 Gate: poclooker-lgtm plays the whole game
