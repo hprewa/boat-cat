@@ -1,0 +1,921 @@
+{
+ "run_id": "50917314198",
+ "attempt": 1,
+ "repo": "hprewa/boat-cat",
+ "branch": "claude/part2-4-stage-4-feature-loop",
+ "commit": "356afb686cc3de98961224da5daf3696747d4d57",
+ "ludwright": "hprewa/ludwright@f8e984d8b1b7e1fa1be8820ee60280e59e1e5af1",
+ "jobs": {
+  "tests": "success",
+  "web": "success",
+  "dev": "success"
+ },
+ "dev_url": "https://hprewa.github.io/boat-cat/dev/claude-part2-4-stage-4-feature-loop/",
+ "url": "https://github.com/hprewa/boat-cat/actions/runs/50917314198",
+ "recorded": "2026-12-21 22:51 UTC",
+ "verdict": "PASS",
+ "reason": null,
+ "tests": [
+  {
+   "test": "tests/title_test.gd",
+   "project": "game",
+   "verdict": "PASS",
+   "reason": null,
+   "outcome": "pass",
+   "duration_s": 0.264,
+   "godot": "4.8.stable.official.6b1d9928d",
+   "timeline": [
+    {
+     "name": "START",
+     "frame": 2,
+     "reached": true
+    }
+   ],
+   "log": "test1-title_test.log",
+   "state": "test1-title_test.state.json"
+  },
+  {
+   "test": "tests/play_test.gd",
+   "project": "game",
+   "verdict": "PASS",
+   "reason": null,
+   "outcome": "pass",
+   "duration_s": 1.767,
+   "godot": "4.8.stable.official.6b1d9928d",
+   "timeline": [
+    {
+     "name": "START",
+     "frame": 2,
+     "reached": true
+    },
+    {
+     "name": "READY",
+     "frame": 91,
+     "reached": true
+    }
+   ],
+   "log": "test2-play_test.log",
+   "state": "test2-play_test.state.json"
+  },
+  {
+   "test": "tests/steer_left_test.gd",
+   "project": "game",
+   "verdict": "PASS",
+   "reason": null,
+   "outcome": "pass",
+   "duration_s": 2.868,
+   "godot": "4.8.stable.official.6b1d9928d",
+   "timeline": [
+    {
+     "name": "START",
+     "frame": 2,
+     "reached": true
+    },
+    {
+     "name": "READY",
+     "frame": 91,
+     "reached": true
+    },
+    {
+     "name": "PROGRESS",
+     "frame": 93,
+     "reached": true
+    },
+    {
+     "name": "PROGRESS",
+     "frame": 158,
+     "reached": true
+    }
+   ],
+   "log": "test3-steer_left_test.log",
+   "state": "test3-steer_left_test.state.json"
+  },
+  {
+   "test": "tests/steer_right_test.gd",
+   "project": "game",
+   "verdict": "PASS",
+   "reason": null,
+   "outcome": "pass",
+   "duration_s": 2.868,
+   "godot": "4.8.stable.official.6b1d9928d",
+   "timeline": [
+    {
+     "name": "START",
+     "frame": 2,
+     "reached": true
+    },
+    {
+     "name": "READY",
+     "frame": 91,
+     "reached": true
+    },
+    {
+     "name": "PROGRESS",
+     "frame": 93,
+     "reached": true
+    },
+    {
+     "name": "PROGRESS",
+     "frame": 158,
+     "reached": true
+    }
+   ],
+   "log": "test4-steer_right_test.log",
+   "state": "test4-steer_right_test.state.json"
+  },
+  {
+   "test": "tests/river_flow_test.gd",
+   "project": "game",
+   "verdict": "PASS",
+   "reason": null,
+   "outcome": "pass",
+   "duration_s": 2.668,
+   "godot": "4.8.stable.official.6b1d9928d",
+   "timeline": [
+    {
+     "name": "START",
+     "frame": 2,
+     "reached": true
+    },
+    {
+     "name": "READY",
+     "frame": 91,
+     "reached": true
+    },
+    {
+     "name": "PROGRESS",
+     "frame": 151,
+     "reached": true
+    }
+   ],
+   "log": "test5-river_flow_test.log",
+   "state": "test5-river_flow_test.state.json"
+  },
+  {
+   "test": "tests/catch_fish_test.gd",
+   "project": "game",
+   "verdict": "PASS",
+   "reason": null,
+   "outcome": "pass",
+   "duration_s": 4.721,
+   "godot": "4.8.stable.official.6b1d9928d",
+   "timeline": [
+    {
+     "name": "START",
+     "frame": 2,
+     "reached": true
+    },
+    {
+     "name": "READY",
+     "frame": 91,
+     "reached": true
+    },
+    {
+     "name": "PROGRESS",
+     "frame": 271,
+     "reached": true
+    }
+   ],
+   "log": "test6-catch_fish_test.log",
+   "state": "test6-catch_fish_test.state.json"
+  },
+  {
+   "test": "tests/hit_rock_test.gd",
+   "project": "game",
+   "verdict": "PASS",
+   "reason": null,
+   "outcome": "pass",
+   "duration_s": 8.728,
+   "godot": "4.8.stable.official.6b1d9928d",
+   "timeline": [
+    {
+     "name": "START",
+     "frame": 2,
+     "reached": true
+    },
+    {
+     "name": "READY",
+     "frame": 91,
+     "reached": true
+    },
+    {
+     "name": "PROGRESS",
+     "frame": 510,
+     "reached": true
+    }
+   ],
+   "log": "test7-hit_rock_test.log",
+   "state": "test7-hit_rock_test.state.json"
+  }
+ ],
+ "web": [
+  {
+   "test": "catch_fish_web",
+   "where": "live",
+   "device": "phone",
+   "verdict": "PASS",
+   "reason": null,
+   "timeline": [
+    {
+     "name": "START",
+     "frame": 13,
+     "reached": true
+    },
+    {
+     "name": "READY",
+     "frame": 90,
+     "reached": true
+    },
+    {
+     "name": "PROGRESS",
+     "frame": 270,
+     "reached": true
+    }
+   ],
+   "log": "web-catch_fish_web-live-phone.log",
+   "screenshot": "web-catch_fish_web-live-phone.png"
+  },
+  {
+   "test": "catch_fish_web",
+   "where": "live",
+   "device": "keyboard",
+   "verdict": "PASS",
+   "reason": null,
+   "timeline": [
+    {
+     "name": "START",
+     "frame": 11,
+     "reached": true
+    },
+    {
+     "name": "READY",
+     "frame": 92,
+     "reached": true
+    },
+    {
+     "name": "PROGRESS",
+     "frame": 271,
+     "reached": true
+    }
+   ],
+   "log": "web-catch_fish_web-live.log",
+   "screenshot": "web-catch_fish_web-live.png"
+  },
+  {
+   "test": "catch_fish_web",
+   "where": "local",
+   "device": "phone",
+   "verdict": "PASS",
+   "reason": null,
+   "timeline": [
+    {
+     "name": "START",
+     "frame": 11,
+     "reached": true
+    },
+    {
+     "name": "READY",
+     "frame": 92,
+     "reached": true
+    },
+    {
+     "name": "PROGRESS",
+     "frame": 271,
+     "reached": true
+    }
+   ],
+   "log": "web-catch_fish_web-local-phone.log",
+   "screenshot": "web-catch_fish_web-local-phone.png"
+  },
+  {
+   "test": "catch_fish_web",
+   "where": "local",
+   "device": "keyboard",
+   "verdict": "PASS",
+   "reason": null,
+   "timeline": [
+    {
+     "name": "START",
+     "frame": 11,
+     "reached": true
+    },
+    {
+     "name": "READY",
+     "frame": 92,
+     "reached": true
+    },
+    {
+     "name": "PROGRESS",
+     "frame": 272,
+     "reached": true
+    }
+   ],
+   "log": "web-catch_fish_web-local.log",
+   "screenshot": "web-catch_fish_web-local.png"
+  },
+  {
+   "test": "hit_rock_web",
+   "where": "live",
+   "device": "phone",
+   "verdict": "PASS",
+   "reason": null,
+   "timeline": [
+    {
+     "name": "START",
+     "frame": 12,
+     "reached": true
+    },
+    {
+     "name": "READY",
+     "frame": 93,
+     "reached": true
+    },
+    {
+     "name": "PROGRESS",
+     "frame": 510,
+     "reached": true
+    }
+   ],
+   "log": "web-hit_rock_web-live-phone.log",
+   "screenshot": "web-hit_rock_web-live-phone.png"
+  },
+  {
+   "test": "hit_rock_web",
+   "where": "live",
+   "device": "keyboard",
+   "verdict": "PASS",
+   "reason": null,
+   "timeline": [
+    {
+     "name": "START",
+     "frame": 11,
+     "reached": true
+    },
+    {
+     "name": "READY",
+     "frame": 92,
+     "reached": true
+    },
+    {
+     "name": "PROGRESS",
+     "frame": 509,
+     "reached": true
+    }
+   ],
+   "log": "web-hit_rock_web-live.log",
+   "screenshot": "web-hit_rock_web-live.png"
+  },
+  {
+   "test": "hit_rock_web",
+   "where": "local",
+   "device": "phone",
+   "verdict": "PASS",
+   "reason": null,
+   "timeline": [
+    {
+     "name": "START",
+     "frame": 13,
+     "reached": true
+    },
+    {
+     "name": "READY",
+     "frame": 90,
+     "reached": true
+    },
+    {
+     "name": "PROGRESS",
+     "frame": 509,
+     "reached": true
+    }
+   ],
+   "log": "web-hit_rock_web-local-phone.log",
+   "screenshot": "web-hit_rock_web-local-phone.png"
+  },
+  {
+   "test": "hit_rock_web",
+   "where": "local",
+   "device": "keyboard",
+   "verdict": "PASS",
+   "reason": null,
+   "timeline": [
+    {
+     "name": "START",
+     "frame": 11,
+     "reached": true
+    },
+    {
+     "name": "READY",
+     "frame": 92,
+     "reached": true
+    },
+    {
+     "name": "PROGRESS",
+     "frame": 511,
+     "reached": true
+    }
+   ],
+   "log": "web-hit_rock_web-local.log",
+   "screenshot": "web-hit_rock_web-local.png"
+  },
+  {
+   "test": "play_web",
+   "where": "live",
+   "device": "phone",
+   "verdict": "PASS",
+   "reason": null,
+   "timeline": [
+    {
+     "name": "START",
+     "frame": 12,
+     "reached": true
+    },
+    {
+     "name": "READY",
+     "frame": 91,
+     "reached": true
+    }
+   ],
+   "log": "web-play_web-live-phone.log",
+   "screenshot": "web-play_web-live-phone.png"
+  },
+  {
+   "test": "play_web",
+   "where": "live",
+   "device": "keyboard",
+   "verdict": "PASS",
+   "reason": null,
+   "timeline": [
+    {
+     "name": "START",
+     "frame": 12,
+     "reached": true
+    },
+    {
+     "name": "READY",
+     "frame": 90,
+     "reached": true
+    }
+   ],
+   "log": "web-play_web-live.log",
+   "screenshot": "web-play_web-live.png"
+  },
+  {
+   "test": "play_web",
+   "where": "local",
+   "device": "phone",
+   "verdict": "PASS",
+   "reason": null,
+   "timeline": [
+    {
+     "name": "START",
+     "frame": 12,
+     "reached": true
+    },
+    {
+     "name": "READY",
+     "frame": 93,
+     "reached": true
+    }
+   ],
+   "log": "web-play_web-local-phone.log",
+   "screenshot": "web-play_web-local-phone.png"
+  },
+  {
+   "test": "play_web",
+   "where": "local",
+   "device": "keyboard",
+   "verdict": "PASS",
+   "reason": null,
+   "timeline": [
+    {
+     "name": "START",
+     "frame": 11,
+     "reached": true
+    },
+    {
+     "name": "READY",
+     "frame": 92,
+     "reached": true
+    }
+   ],
+   "log": "web-play_web-local.log",
+   "screenshot": "web-play_web-local.png"
+  },
+  {
+   "test": "river_flow_web",
+   "where": "live",
+   "device": "phone",
+   "verdict": "PASS",
+   "reason": null,
+   "timeline": [
+    {
+     "name": "START",
+     "frame": 11,
+     "reached": true
+    },
+    {
+     "name": "READY",
+     "frame": 92,
+     "reached": true
+    },
+    {
+     "name": "PROGRESS",
+     "frame": 159,
+     "reached": true
+    }
+   ],
+   "log": "web-river_flow_web-live-phone.log",
+   "screenshot": "web-river_flow_web-live-phone.png"
+  },
+  {
+   "test": "river_flow_web",
+   "where": "live",
+   "device": "keyboard",
+   "verdict": "PASS",
+   "reason": null,
+   "timeline": [
+    {
+     "name": "START",
+     "frame": 12,
+     "reached": true
+    },
+    {
+     "name": "READY",
+     "frame": 90,
+     "reached": true
+    },
+    {
+     "name": "PROGRESS",
+     "frame": 156,
+     "reached": true
+    }
+   ],
+   "log": "web-river_flow_web-live.log",
+   "screenshot": "web-river_flow_web-live.png"
+  },
+  {
+   "test": "river_flow_web",
+   "where": "local",
+   "device": "phone",
+   "verdict": "PASS",
+   "reason": null,
+   "timeline": [
+    {
+     "name": "START",
+     "frame": 11,
+     "reached": true
+    },
+    {
+     "name": "READY",
+     "frame": 92,
+     "reached": true
+    },
+    {
+     "name": "PROGRESS",
+     "frame": 158,
+     "reached": true
+    }
+   ],
+   "log": "web-river_flow_web-local-phone.log",
+   "screenshot": "web-river_flow_web-local-phone.png"
+  },
+  {
+   "test": "river_flow_web",
+   "where": "local",
+   "device": "keyboard",
+   "verdict": "PASS",
+   "reason": null,
+   "timeline": [
+    {
+     "name": "START",
+     "frame": 11,
+     "reached": true
+    },
+    {
+     "name": "READY",
+     "frame": 90,
+     "reached": true
+    },
+    {
+     "name": "PROGRESS",
+     "frame": 156,
+     "reached": true
+    }
+   ],
+   "log": "web-river_flow_web-local.log",
+   "screenshot": "web-river_flow_web-local.png"
+  },
+  {
+   "test": "steer_left_web",
+   "where": "live",
+   "device": "phone",
+   "verdict": "PASS",
+   "reason": null,
+   "timeline": [
+    {
+     "name": "START",
+     "frame": 13,
+     "reached": true
+    },
+    {
+     "name": "READY",
+     "frame": 93,
+     "reached": true
+    },
+    {
+     "name": "PROGRESS",
+     "frame": 138,
+     "reached": true
+    },
+    {
+     "name": "PROGRESS",
+     "frame": 210,
+     "reached": true
+    }
+   ],
+   "log": "web-steer_left_web-live-phone.log",
+   "screenshot": "web-steer_left_web-live-phone.png"
+  },
+  {
+   "test": "steer_left_web",
+   "where": "live",
+   "device": "keyboard",
+   "verdict": "PASS",
+   "reason": null,
+   "timeline": [
+    {
+     "name": "START",
+     "frame": 12,
+     "reached": true
+    },
+    {
+     "name": "READY",
+     "frame": 91,
+     "reached": true
+    },
+    {
+     "name": "PROGRESS",
+     "frame": 142,
+     "reached": true
+    },
+    {
+     "name": "PROGRESS",
+     "frame": 229,
+     "reached": true
+    }
+   ],
+   "log": "web-steer_left_web-live.log",
+   "screenshot": "web-steer_left_web-live.png"
+  },
+  {
+   "test": "steer_left_web",
+   "where": "local",
+   "device": "phone",
+   "verdict": "PASS",
+   "reason": null,
+   "timeline": [
+    {
+     "name": "START",
+     "frame": 13,
+     "reached": true
+    },
+    {
+     "name": "READY",
+     "frame": 92,
+     "reached": true
+    },
+    {
+     "name": "PROGRESS",
+     "frame": 161,
+     "reached": true
+    },
+    {
+     "name": "PROGRESS",
+     "frame": 236,
+     "reached": true
+    }
+   ],
+   "log": "web-steer_left_web-local-phone.log",
+   "screenshot": "web-steer_left_web-local-phone.png"
+  },
+  {
+   "test": "steer_left_web",
+   "where": "local",
+   "device": "keyboard",
+   "verdict": "PASS",
+   "reason": null,
+   "timeline": [
+    {
+     "name": "START",
+     "frame": 12,
+     "reached": true
+    },
+    {
+     "name": "READY",
+     "frame": 91,
+     "reached": true
+    },
+    {
+     "name": "PROGRESS",
+     "frame": 156,
+     "reached": true
+    },
+    {
+     "name": "PROGRESS",
+     "frame": 231,
+     "reached": true
+    }
+   ],
+   "log": "web-steer_left_web-local.log",
+   "screenshot": "web-steer_left_web-local.png"
+  },
+  {
+   "test": "steer_right_web",
+   "where": "live",
+   "device": "phone",
+   "verdict": "PASS",
+   "reason": null,
+   "timeline": [
+    {
+     "name": "START",
+     "frame": 12,
+     "reached": true
+    },
+    {
+     "name": "READY",
+     "frame": 90,
+     "reached": true
+    },
+    {
+     "name": "PROGRESS",
+     "frame": 141,
+     "reached": true
+    },
+    {
+     "name": "PROGRESS",
+     "frame": 213,
+     "reached": true
+    }
+   ],
+   "log": "web-steer_right_web-live-phone.log",
+   "screenshot": "web-steer_right_web-live-phone.png"
+  },
+  {
+   "test": "steer_right_web",
+   "where": "live",
+   "device": "keyboard",
+   "verdict": "PASS",
+   "reason": null,
+   "timeline": [
+    {
+     "name": "START",
+     "frame": 11,
+     "reached": true
+    },
+    {
+     "name": "READY",
+     "frame": 90,
+     "reached": true
+    },
+    {
+     "name": "PROGRESS",
+     "frame": 141,
+     "reached": true
+    },
+    {
+     "name": "PROGRESS",
+     "frame": 229,
+     "reached": true
+    }
+   ],
+   "log": "web-steer_right_web-live.log",
+   "screenshot": "web-steer_right_web-live.png"
+  },
+  {
+   "test": "steer_right_web",
+   "where": "local",
+   "device": "phone",
+   "verdict": "PASS",
+   "reason": null,
+   "timeline": [
+    {
+     "name": "START",
+     "frame": 12,
+     "reached": true
+    },
+    {
+     "name": "READY",
+     "frame": 90,
+     "reached": true
+    },
+    {
+     "name": "PROGRESS",
+     "frame": 140,
+     "reached": true
+    },
+    {
+     "name": "PROGRESS",
+     "frame": 211,
+     "reached": true
+    }
+   ],
+   "log": "web-steer_right_web-local-phone.log",
+   "screenshot": "web-steer_right_web-local-phone.png"
+  },
+  {
+   "test": "steer_right_web",
+   "where": "local",
+   "device": "keyboard",
+   "verdict": "PASS",
+   "reason": null,
+   "timeline": [
+    {
+     "name": "START",
+     "frame": 11,
+     "reached": true
+    },
+    {
+     "name": "READY",
+     "frame": 91,
+     "reached": true
+    },
+    {
+     "name": "PROGRESS",
+     "frame": 144,
+     "reached": true
+    },
+    {
+     "name": "PROGRESS",
+     "frame": 229,
+     "reached": true
+    }
+   ],
+   "log": "web-steer_right_web-local.log",
+   "screenshot": "web-steer_right_web-local.png"
+  },
+  {
+   "test": "title_web",
+   "where": "live",
+   "device": "phone",
+   "verdict": "PASS",
+   "reason": null,
+   "timeline": [
+    {
+     "name": "START",
+     "frame": 12,
+     "reached": true
+    }
+   ],
+   "log": "web-title_web-live-phone.log",
+   "screenshot": "web-title_web-live-phone.png"
+  },
+  {
+   "test": "title_web",
+   "where": "live",
+   "device": "keyboard",
+   "verdict": "PASS",
+   "reason": null,
+   "timeline": [
+    {
+     "name": "START",
+     "frame": 12,
+     "reached": true
+    }
+   ],
+   "log": "web-title_web-live.log",
+   "screenshot": "web-title_web-live.png"
+  },
+  {
+   "test": "title_web",
+   "where": "local",
+   "device": "phone",
+   "verdict": "PASS",
+   "reason": null,
+   "timeline": [
+    {
+     "name": "START",
+     "frame": 11,
+     "reached": true
+    }
+   ],
+   "log": "web-title_web-local-phone.log",
+   "screenshot": "web-title_web-local-phone.png"
+  },
+  {
+   "test": "title_web",
+   "where": "local",
+   "device": "keyboard",
+   "verdict": "PASS",
+   "reason": null,
+   "timeline": [
+    {
+     "name": "START",
+     "frame": 11,
+     "reached": true
+    }
+   ],
+   "log": "web-title_web-local.log",
+   "screenshot": "web-title_web-local.png"
+  }
+ ]
+}
