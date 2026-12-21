@@ -1,8 +1,8 @@
 extends Node2D
 # Boat Cat, from design.md: the title, then play, with the cat in its boat on the river,
 # `move_left` and `move_right` steering it, the river carrying it downstream, fish to catch, rocks
-# that cost a life, a river that gets harder from 200 metres, and every value of the brief
-# published. Winning and losing come in stage 4, one pending test at a time.
+# that cost a life, a river that gets harder from 200 metres, the dock at its end to win, and every
+# value of the brief published. Losing comes in stage 4's last pending test.
 
 const TITLE_FRAMES := 90  # a second and a half of title, then play starts by itself
 const STEER_SPEED := 600.0  # how fast the boat steers across the river, in pixels a second
@@ -44,6 +44,9 @@ func _physics_process(delta):
 		distance += speed * delta  # the river carries the boat downstream
 		if distance > HARDER_FROM:
 			speed = HARDER_SPEED
+		if distance >= RIVER_LENGTH:
+			distance = RIVER_LENGTH  # the boat stops at the dock
+			screen = "won"
 	if screen == "title" and frames >= TITLE_FRAMES:
 		screen = "play"
 	if screen == "play":
@@ -60,7 +63,7 @@ func _physics_process(delta):
 	$Fish.position = Vector2(next_fish_x - $Fish.size.x / 2, fish_y)
 	$Rock.visible = screen == "play"
 	$Rock.position = Vector2(next_rock_x - $Rock.size.x / 2, rock_y)
-	$Label.text = "Boat Cat" if screen == "title" else "Fish %d   Lives %d   %d of %d m" % [fish, lives, distance, RIVER_LENGTH]
+	$Label.text = label_text()
 	state.publish({
 		"screen": screen,
 		"session_active": screen == "play",
@@ -107,3 +110,13 @@ func float_rock(delta: float) -> void:
 		lives = maxi(lives - 1, 0)
 	rock_y = ROCK_TOP - (HARDER_ROCK_GAP if distance > HARDER_FROM else ROCK_GAP)
 	next_rock_x = rng.randf_range(LEFT_EDGE, RIGHT_EDGE)
+
+
+# The line at the top: the title, the counts during play, or how the game ended.
+func label_text() -> String:
+	match screen:
+		"title":
+			return "Boat Cat"
+		"won":
+			return "Boat Cat made it home! You win!   Fish %d" % fish
+	return "Fish %d   Lives %d   %d of %d m" % [fish, lives, distance, RIVER_LENGTH]
