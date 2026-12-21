@@ -1,0 +1,104 @@
+{
+ "run_id": "50853426531",
+ "attempt": 1,
+ "repo": "hprewa/boat-cat",
+ "branch": "claude/part1-1-set-up-the-game",
+ "commit": "3a5ada14014c52a2a00e2bd00034a1055f73f991",
+ "ludwright": "hprewa/ludwright@f8e984d8b1b7e1fa1be8820ee60280e59e1e5af1",
+ "jobs": {
+  "tests": "success",
+  "web": "success",
+  "dev": "success"
+ },
+ "dev_url": "https://hprewa.github.io/boat-cat/dev/claude-part1-1-set-up-the-game/",
+ "url": "https://github.com/hprewa/boat-cat/actions/runs/50853426531",
+ "recorded": "2026-12-21 17:08 UTC",
+ "verdict": "PASS",
+ "reason": null,
+ "tests": [
+  {
+   "test": "tests/hello_test.gd",
+   "project": "game",
+   "verdict": "PASS",
+   "reason": null,
+   "outcome": "pass",
+   "duration_s": 0.164,
+   "godot": "4.8.stable.official.6b1d9928d",
+   "timeline": [
+    {
+     "name": "START",
+     "frame": 2,
+     "reached": true
+    }
+   ],
+   "log": "test1-hello_test.log",
+   "state": "test1-hello_test.state.json"
+  }
+ ],
+ "web": [
+  {
+   "test": "hello_web",
+   "where": "live",
+   "device": "phone",
+   "verdict": "PASS",
+   "reason": null,
+   "timeline": [
+    {
+     "name": "START",
+     "frame": 8,
+     "reached": true
+    }
+   ],
+   "log": "web-hello_web-live-phone.log",
+   "screenshot": "web-hello_web-live-phone.png"
+  },
+  {
+   "test": "hello_web",
+   "where": "live",
+   "device": "keyboard",
+   "verdict": "PASS",
+   "reason": null,
+   "timeline": [
+    {
+     "name": "START",
+     "frame": 9,
+     "reached": true
+    }
+   ],
+   "log": "web-hello_web-live.log",
+   "screenshot": "web-hello_web-live.png"
+  },
+  {
+   "test": "hello_web",
+   "where": "local",
+   "device": "phone",
+   "verdict": "PASS",
+   "reason": null,
+   "timeline": [
+    {
+     "name": "START",
+     "frame": 8,
+     "reached": true
+    }
+   ],
+   "log": "web-hello_web-local-phone.log",
+   "screenshot": "web-hello_web-local-phone.png"
+  },
+  {
+   "test": "hello_web",
+   "where": "local",
+   "device": "keyboard",
+   "verdict": "PASS",
+   "reason": null,
+   "timeline": [
+    {
+     "name": "START",
+     "frame": 8,
+     "reached": true
+    }
+   ],
+   "log": "web-hello_web-local.log",
+   "screenshot": "web-hello_web-local.png"
+  }
+ ]
+}
