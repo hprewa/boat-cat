@@ -6,6 +6,7 @@
   "web_tests": [
     "tests/hello_web.js"
   ],
+  "itch": "https://hprewa.itch.io/boat-cat",
   "person": "poclooker-lgtm",
   "choices": {
     "dimension": "2D",

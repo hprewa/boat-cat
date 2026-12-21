@@ -7,20 +7,21 @@ what each part builds; DECISIONS.md has the reasons.
 
 ## Now
 
-- Last step: 1.1 Set up the game's repo (this pull request).
-- Next step: 1.2 Hello world.
-- Waiting on poclooker-lgtm: handoff "Turn on GitHub Pages"; handoff "Protect main" (once this pull request's checks have run); the itch.io page and its key (handoffs "Make the game's itch.io page", "Store the itch.io key as a secret"); then play the dev build of 1.1, on a phone too, and merge its pull request.
+- Last step: 1.2 Hello world (this pull request).
+- Next step: 1.3 Gate: poclooker-lgtm plays the hello world on its itch.io page.
+- Waiting on poclooker-lgtm: play the dev build of 1.2, on a phone too, and merge its pull request; then handoff "Mark the upload as played in the browser", and handoff "Play it on itch.io".
 - Dev builds: https://hprewa.github.io/boat-cat/ lists every branch's build.
 - Runs: https://hprewa.github.io/boat-cat/evaluator/ has every CI run.
-- Prod: none yet; step 1.2 puts the game on itch.io.
+- Prod: https://hprewa.itch.io/boat-cat, from this pull request's merge on.
 
 ## Part 1: Start
 
 Status: in progress. Done when, and poclooker-lgtm's gate: PLAN.md.
 
 - [x] 1.1 Set up the game's repo: its project files, CI at a pinned Ludwright, dev builds on GitHub Pages, and a hello world with its test
-  - This pull request. Ludwright's onboarding wrote the repo's first files from its starter (`onboard.py files`, Ludwright at f8e984d): the project files, ludwright.json with the person and their choices, CI calling Ludwright's game workflow at that commit, and the hello world, a Godot 4.8 project that says hello, with its test and web twin. CI's run on this branch plays the test headless and in a browser, with the keyboard and on a phone, and publishes the first dev build.
-- [ ] 1.2 Hello world: a change of the person's own to the greeting, with the game's itch.io page named in ludwright.json, taken branch, dev link, merge, itch.io
+  - This pull request. Ludwright's onboarding wrote the repo's first files from its starter (`onboard.py files`, Ludwright at f8e984d): the project files, ludwright.json with the person and their choices, CI calling Ludwright's game workflow at that commit, and the hello world, a Godot 4.8 project that says hello, with its test and web twin. CI's run on this branch plays the test headless and in a browser, with the keyboard and on a phone, and publishes the first dev build. Merged 2026-12-21 (d482b34), with green CI: game / tests, web, dev; no prod yet, since ludwright.json named no itch.io page. poclooker-lgtm then turned on GitHub Pages, stored BUTLER_API_KEY and protected main (gates.py ruleset: pull requests only, green checks required).
+- [x] 1.2 Hello world: a change of the person's own to the greeting, with the game's itch.io page named in ludwright.json, taken branch, dev link, merge, itch.io
+  - This pull request. The greeting is poclooker-lgtm's own, "Boat Cat is setting sail!" (`GREETING` in game/main.gd); ludwright.json names the itch.io page, https://hprewa.itch.io/boat-cat, so main's merge sends the game there; the README has a "Play it" line.
 - [ ] 1.3 Gate: poclooker-lgtm plays the hello world on its itch.io page, on a phone too
 
 ## Part 2: Make the game
