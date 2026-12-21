@@ -3,7 +3,7 @@ extends Node2D
 # that says hello, and the state its test reads (Ludwright's contract/CONTRACT.md). Onboarding's
 # last step changes the greeting; the walking skeleton (stage 3) replaces this with the game.
 
-const GREETING := "Hello, world!"
+const GREETING := "Boat Cat is setting sail!"
 
 @onready var state = $WrightState
 

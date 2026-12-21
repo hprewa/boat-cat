@@ -3,6 +3,7 @@
 A game by poclooker-lgtm, made with Ludwright (https://github.com/hprewa/ludwright): one step at a time,
 each checked by its tests and played as a dev build before it's merged.
 
+- Play it: https://hprewa.itch.io/boat-cat
 - Dev builds, one per branch: https://hprewa.github.io/boat-cat/
 - Every CI run, its verdict and why, in the evaluator: https://hprewa.github.io/boat-cat/evaluator/
 
