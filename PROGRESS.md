@@ -7,28 +7,30 @@ what each part builds; DECISIONS.md has the reasons.
 
 ## Now
 
-- Last step: 1.2 Hello world (this pull request).
-- Next step: 1.3 Gate: poclooker-lgtm plays the hello world on its itch.io page.
-- Waiting on poclooker-lgtm: play the dev build of 1.2, on a phone too, and merge its pull request; then handoff "Mark the upload as played in the browser", and handoff "Play it on itch.io".
+- Last step: 2.1 Stage 1 Brief (this pull request).
+- Next step: 2.2 Stage 2 Tests first.
+- Waiting on poclooker-lgtm: read design.md, confirm or change its guessed lines, and merge this pull request: the merge approves the brief.
 - Dev builds: https://hprewa.github.io/boat-cat/ lists every branch's build.
 - Runs: https://hprewa.github.io/boat-cat/evaluator/ has every CI run.
-- Prod: https://hprewa.itch.io/boat-cat, from this pull request's merge on.
+- Prod: https://hprewa.itch.io/boat-cat serves b3104fa, the hello world.
 
 ## Part 1: Start
 
-Status: in progress. Done when, and poclooker-lgtm's gate: PLAN.md.
+Status: done. Done when, and poclooker-lgtm's gate: PLAN.md.
 
 - [x] 1.1 Set up the game's repo: its project files, CI at a pinned Ludwright, dev builds on GitHub Pages, and a hello world with its test
-  - This pull request. Ludwright's onboarding wrote the repo's first files from its starter (`onboard.py files`, Ludwright at f8e984d): the project files, ludwright.json with the person and their choices, CI calling Ludwright's game workflow at that commit, and the hello world, a Godot 4.8 project that says hello, with its test and web twin. CI's run on this branch plays the test headless and in a browser, with the keyboard and on a phone, and publishes the first dev build. Merged 2026-12-21 (d482b34), with green CI: game / tests, web, dev; no prod yet, since ludwright.json named no itch.io page. poclooker-lgtm then turned on GitHub Pages, stored BUTLER_API_KEY and protected main (gates.py ruleset: pull requests only, green checks required).
+  - Pull request #1. Ludwright's onboarding wrote the repo's first files from its starter (`onboard.py files`, Ludwright at f8e984d): the project files, ludwright.json with the person and their choices, CI calling Ludwright's game workflow at that commit, and the hello world, a Godot 4.8 project that says hello, with its test and web twin. CI's run on this branch plays the test headless and in a browser, with the keyboard and on a phone, and publishes the first dev build. Merged 2026-12-21 (d482b34), with green CI: game / tests, web, dev; no prod yet, since ludwright.json named no itch.io page. poclooker-lgtm then turned on GitHub Pages, stored BUTLER_API_KEY and protected main (gates.py ruleset: pull requests only, green checks required).
 - [x] 1.2 Hello world: a change of the person's own to the greeting, with the game's itch.io page named in ludwright.json, taken branch, dev link, merge, itch.io
-  - This pull request. The greeting is poclooker-lgtm's own, "Boat Cat is setting sail!" (`GREETING` in game/main.gd); ludwright.json names the itch.io page, https://hprewa.itch.io/boat-cat, so main's merge sends the game there; the README has a "Play it" line.
-- [ ] 1.3 Gate: poclooker-lgtm plays the hello world on its itch.io page, on a phone too
+  - Pull request #2. The greeting is poclooker-lgtm's own, "Boat Cat is setting sail!" (`GREETING` in game/main.gd); ludwright.json names the itch.io page, https://hprewa.itch.io/boat-cat, so main's merge sends the game there; the README has a "Play it" line. Merged 2026-12-21 (b3104fa), with green CI; prod: itch.io serves b3104fa, and onboarding's check passed, 9 of 9.
+- [x] 1.3 Gate: poclooker-lgtm plays the hello world on its itch.io page, on a phone too
+  - 2026-12-21: poclooker-lgtm played it at https://hprewa.itch.io/boat-cat on a computer and a phone: "it works at both places".
 
 ## Part 2: Make the game
 
-Status: not started. Done when, and poclooker-lgtm's gate: PLAN.md.
+Status: in progress. Done when, and poclooker-lgtm's gate: PLAN.md.
 
-- [ ] 2.1 Stage 1 Brief: the game's one-page design, design.md, from the idea in plain words
+- [x] 2.1 Stage 1 Brief: the game's one-page design, design.md, from the idea in plain words
+  - This pull request. design.md from poclooker-lgtm's idea, "a 2d game in which a cat is sitting in the boat and we can move it left and right on a river", with the usual answers to the brief's seven questions (they said "you pick"), each marked *(guessed)*: reach the dock at 600 metres to win, 3 lives lost to rocks, fish for score, the river speeding up from 200 metres. `stages.py brief` passes: 2 controls, 9 published values, 10 mechanics with checks.
 - [ ] 2.2 Stage 2 Tests first: a test and its web twin for each mechanic of the brief, all pending
 - [ ] 2.3 Stage 3 Walking skeleton: the game's first code, booting clean, with the player, one control and every value of the brief published
 - [ ] 2.4 Stage 4 Feature loop: one mechanic a step, the next pending test each time; each pass adds its evidence line here, and the one that leaves nothing pending ticks it
