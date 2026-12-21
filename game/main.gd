@@ -1,8 +1,8 @@
 extends Node2D
 # Boat Cat, from design.md: the title, then play, with the cat in its boat on the river,
 # `move_left` and `move_right` steering it, the river carrying it downstream, fish to catch, rocks
-# that cost a life, and every value of the brief published. The speed-up, and winning and losing
-# come in stage 4, one pending test at a time.
+# that cost a life, a river that gets harder from 200 metres, and every value of the brief
+# published. Winning and losing come in stage 4, one pending test at a time.
 
 const TITLE_FRAMES := 90  # a second and a half of title, then play starts by itself
 const STEER_SPEED := 600.0  # how fast the boat steers across the river, in pixels a second
@@ -10,6 +10,9 @@ const LEFT_EDGE := 80.0  # the river's edges, as the brief says
 const RIGHT_EDGE := 1200.0
 const RIVER_LENGTH := 600.0  # metres to the dock
 const START_SPEED := 10.0  # metres a second
+const HARDER_FROM := 200.0  # metres: from here the river flows faster and rocks come closer together
+const HARDER_SPEED := 16.0  # metres a second: the dock at 600 metres comes about 45 seconds in
+const HARDER_ROCK_GAP := 150.0  # how far above the screen a rock waits once it's harder
 const PIXELS_PER_METRE := 20.0  # how far down the screen things float for each metre sailed
 const BOAT_LINE := 560.0  # the boat's top edge: a fish that reaches it is caught or gone
 const FISH_TOP := -40.0  # where a fish appears, just above the screen
@@ -39,6 +42,8 @@ func _physics_process(delta):
 	frames += 1
 	if screen == "play":
 		distance += speed * delta  # the river carries the boat downstream
+		if distance > HARDER_FROM:
+			speed = HARDER_SPEED
 	if screen == "title" and frames >= TITLE_FRAMES:
 		screen = "play"
 	if screen == "play":
@@ -100,5 +105,5 @@ func float_rock(delta: float) -> void:
 		return
 	if absf(next_rock_x - boat_x) <= HIT_REACH:
 		lives = maxi(lives - 1, 0)
-	rock_y = ROCK_TOP - ROCK_GAP
+	rock_y = ROCK_TOP - (HARDER_ROCK_GAP if distance > HARDER_FROM else ROCK_GAP)
 	next_rock_x = rng.randf_range(LEFT_EDGE, RIGHT_EDGE)
