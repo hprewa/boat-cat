@@ -16,7 +16,8 @@ const FISH_TOP := -40.0  # where a fish appears, just above the screen
 const CATCH_REACH := 60.0  # how close the boat must be to a fish to catch it, in pixels
 const ROCK_TOP := -40.0  # where a rock appears, just above the screen
 const ROCK_GAP := 400.0  # how far above the screen a rock waits before it appears: about 2 seconds
-const HIT_REACH := 60.0  # how close the boat must be to a rock to hit it, in pixels
+const HIT_REACH := 70.0  # how close the boat must be to a rock to hit it, in pixels: any touch
+# counts, since the boat is 80 pixels wide and a rock 60
 
 var frames := 0
 var screen := "title"
