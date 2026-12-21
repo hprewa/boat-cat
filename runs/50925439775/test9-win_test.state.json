@@ -1,0 +1,1 @@
+{"contract":1,"controls":{"move_left":["Left","A"],"move_right":["Right","D"]},"frame":2792,"input_enabled":false,"progress":{"boat_x":80.0,"distance":600.0,"fish":3,"lives":3,"next_fish_x":514.695068359375,"next_rock_x":1177.59228515625,"river_length":600.0,"speed":16.0},"screen":"won","session_active":false}
