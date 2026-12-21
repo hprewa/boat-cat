@@ -9,7 +9,8 @@
     "tests/catch_fish_test.gd",
     "tests/hit_rock_test.gd",
     "tests/speed_up_test.gd",
-    "tests/win_test.gd"
+    "tests/win_test.gd",
+    "tests/lose_test.gd"
   ],
   "web_tests": [
     "tests/title_web.js",
@@ -20,12 +21,11 @@
     "tests/catch_fish_web.js",
     "tests/hit_rock_web.js",
     "tests/speed_up_web.js",
-    "tests/win_web.js"
+    "tests/win_web.js",
+    "tests/lose_web.js"
   ],
   "itch": "https://hprewa.itch.io/boat-cat",
-  "pending": [
-    "tests/lose_test.gd"
-  ],
+  "pending": [],
   "person": "poclooker-lgtm",
   "choices": {
     "dimension": "2D",

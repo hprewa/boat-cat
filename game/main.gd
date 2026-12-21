@@ -1,8 +1,8 @@
 extends Node2D
 # Boat Cat, from design.md: the title, then play, with the cat in its boat on the river,
 # `move_left` and `move_right` steering it, the river carrying it downstream, fish to catch, rocks
-# that cost a life, a river that gets harder from 200 metres, the dock at its end to win, and every
-# value of the brief published. Losing comes in stage 4's last pending test.
+# that cost a life, a river that gets harder from 200 metres, the dock at its end to win, losing
+# when the cat's 3 lives are gone, and every value of the brief published.
 
 const TITLE_FRAMES := 90  # a second and a half of title, then play starts by itself
 const STEER_SPEED := 600.0  # how fast the boat steers across the river, in pixels a second
@@ -107,7 +107,10 @@ func float_rock(delta: float) -> void:
 	if rock_y < BOAT_LINE:
 		return
 	if absf(next_rock_x - boat_x) <= HIT_REACH:
-		lives = maxi(lives - 1, 0)
+		lives -= 1
+		if lives == 0:
+			screen = "lost"
+			return
 	rock_y = ROCK_TOP - (HARDER_ROCK_GAP if distance > HARDER_FROM else ROCK_GAP)
 	next_rock_x = rng.randf_range(LEFT_EDGE, RIGHT_EDGE)
 
@@ -119,4 +122,6 @@ func label_text() -> String:
 			return "Boat Cat"
 		"won":
 			return "Boat Cat made it home! You win!   Fish %d" % fish
+		"lost":
+			return "Shipwrecked! Game over.   Fish %d" % fish
 	return "Fish %d   Lives %d   %d of %d m" % [fish, lives, distance, RIVER_LENGTH]
