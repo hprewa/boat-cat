@@ -1,12 +1,20 @@
 {
   "game": "game",
-  "tests": [
-    "tests/hello_test.gd"
-  ],
-  "web_tests": [
-    "tests/hello_web.js"
-  ],
+  "tests": [],
+  "web_tests": [],
   "itch": "https://hprewa.itch.io/boat-cat",
+  "pending": [
+    "tests/title_test.gd",
+    "tests/play_test.gd",
+    "tests/steer_left_test.gd",
+    "tests/steer_right_test.gd",
+    "tests/river_flow_test.gd",
+    "tests/catch_fish_test.gd",
+    "tests/hit_rock_test.gd",
+    "tests/speed_up_test.gd",
+    "tests/win_test.gd",
+    "tests/lose_test.gd"
+  ],
   "person": "poclooker-lgtm",
   "choices": {
     "dimension": "2D",
