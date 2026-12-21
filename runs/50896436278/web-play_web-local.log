@@ -1,0 +1,3 @@
+crossOriginIsolated=false
+CHECKPOINT START frame=11
+CHECKPOINT_FAILED READY not reached within 10 s state={"contract":1,"controls":{"move_left":["Left","A"],"move_right":["Right","D"]},"frame":615,"input_enabled":true,"progress":{"boat_x":640,"distance":87.5,"fish":0,"lives":3,"next_fish_x":640,"next_rock_x":640,"river_length":600,"speed":10},"screen":"play","session_active":true}

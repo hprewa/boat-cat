@@ -1,0 +1,211 @@
+{
+ "run_id": "50896436278",
+ "attempt": 1,
+ "repo": "hprewa/boat-cat",
+ "branch": "claude/part2-4-stage-4-feature-loop",
+ "commit": "983389dec563b2cdfebeb66d3e7165e86c8bc26b",
+ "ludwright": "hprewa/ludwright@f8e984d8b1b7e1fa1be8820ee60280e59e1e5af1",
+ "jobs": {
+  "tests": "success",
+  "web": "success",
+  "dev": "failure"
+ },
+ "dev_url": "https://hprewa.github.io/boat-cat/dev/claude-part2-4-stage-4-feature-loop/",
+ "url": "https://github.com/hprewa/boat-cat/actions/runs/50896436278",
+ "recorded": "2026-12-21 20:57 UTC",
+ "verdict": "FAIL",
+ "reason": "web, local, keyboard: READY not reached within 10 s",
+ "tests": [
+  {
+   "test": "tests/title_test.gd",
+   "project": "game",
+   "verdict": "PASS",
+   "reason": null,
+   "outcome": "pass",
+   "duration_s": 0.264,
+   "godot": "4.8.stable.official.6b1d9928d",
+   "timeline": [
+    {
+     "name": "START",
+     "frame": 2,
+     "reached": true
+    }
+   ],
+   "log": "test1-title_test.log",
+   "state": "test1-title_test.state.json"
+  },
+  {
+   "test": "tests/play_test.gd",
+   "project": "game",
+   "verdict": "PASS",
+   "reason": null,
+   "outcome": "pass",
+   "duration_s": 1.768,
+   "godot": "4.8.stable.official.6b1d9928d",
+   "timeline": [
+    {
+     "name": "START",
+     "frame": 2,
+     "reached": true
+    },
+    {
+     "name": "READY",
+     "frame": 91,
+     "reached": true
+    }
+   ],
+   "log": "test2-play_test.log",
+   "state": "test2-play_test.state.json"
+  },
+  {
+   "test": "tests/steer_left_test.gd",
+   "project": "game",
+   "verdict": "PASS",
+   "reason": null,
+   "outcome": "pass",
+   "duration_s": 2.87,
+   "godot": "4.8.stable.official.6b1d9928d",
+   "timeline": [
+    {
+     "name": "START",
+     "frame": 2,
+     "reached": true
+    },
+    {
+     "name": "READY",
+     "frame": 91,
+     "reached": true
+    },
+    {
+     "name": "PROGRESS",
+     "frame": 93,
+     "reached": true
+    },
+    {
+     "name": "PROGRESS",
+     "frame": 158,
+     "reached": true
+    }
+   ],
+   "log": "test3-steer_left_test.log",
+   "state": "test3-steer_left_test.state.json"
+  },
+  {
+   "test": "tests/steer_right_test.gd",
+   "project": "game",
+   "verdict": "PASS",
+   "reason": null,
+   "outcome": "pass",
+   "duration_s": 2.87,
+   "godot": "4.8.stable.official.6b1d9928d",
+   "timeline": [
+    {
+     "name": "START",
+     "frame": 2,
+     "reached": true
+    },
+    {
+     "name": "READY",
+     "frame": 91,
+     "reached": true
+    },
+    {
+     "name": "PROGRESS",
+     "frame": 93,
+     "reached": true
+    },
+    {
+     "name": "PROGRESS",
+     "frame": 158,
+     "reached": true
+    }
+   ],
+   "log": "test4-steer_right_test.log",
+   "state": "test4-steer_right_test.state.json"
+  },
+  {
+   "test": "tests/river_flow_test.gd",
+   "project": "game",
+   "verdict": "PASS",
+   "reason": null,
+   "outcome": "pass",
+   "duration_s": 2.67,
+   "godot": "4.8.stable.official.6b1d9928d",
+   "timeline": [
+    {
+     "name": "START",
+     "frame": 2,
+     "reached": true
+    },
+    {
+     "name": "READY",
+     "frame": 91,
+     "reached": true
+    },
+    {
+     "name": "PROGRESS",
+     "frame": 151,
+     "reached": true
+    }
+   ],
+   "log": "test5-river_flow_test.log",
+   "state": "test5-river_flow_test.state.json"
+  }
+ ],
+ "web": [
+  {
+   "test": "play_web",
+   "where": "local",
+   "device": "keyboard",
+   "verdict": "FAIL",
+   "reason": "READY not reached within 10 s",
+   "timeline": [
+    {
+     "name": "START",
+     "frame": 11,
+     "reached": true
+    },
+    {
+     "name": "READY",
+     "frame": null,
+     "reached": false,
+     "reason": "not reached within 10 s"
+    }
+   ],
+   "log": "web-play_web-local.log",
+   "screenshot": "web-play_web-local.png"
+  },
+  {
+   "test": "title_web",
+   "where": "local",
+   "device": "phone",
+   "verdict": "PASS",
+   "reason": null,
+   "timeline": [
+    {
+     "name": "START",
+     "frame": 11,
+     "reached": true
+    }
+   ],
+   "log": "web-title_web-local-phone.log",
+   "screenshot": "web-title_web-local-phone.png"
+  },
+  {
+   "test": "title_web",
+   "where": "local",
+   "device": "keyboard",
+   "verdict": "PASS",
+   "reason": null,
+   "timeline": [
+    {
+     "name": "START",
+     "frame": 10,
+     "reached": true
+    }
+   ],
+   "log": "web-title_web-local.log",
+   "screenshot": "web-title_web-local.png"
+  }
+ ]
+}
