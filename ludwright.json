@@ -1,0 +1,21 @@
+{
+  "game": "game",
+  "tests": [
+    "tests/hello_test.gd"
+  ],
+  "web_tests": [
+    "tests/hello_web.js"
+  ],
+  "person": "poclooker-lgtm",
+  "choices": {
+    "dimension": "2D",
+    "art": "AI plus packs",
+    "animation": "cut-out rig",
+    "lighting": "2D lights",
+    "platform": "web",
+    "rigor": "light",
+    "mode": "build it for me",
+    "team": "solo",
+    "guidance": "brief"
+  }
+}
