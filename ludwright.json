@@ -4,17 +4,18 @@
     "tests/title_test.gd",
     "tests/play_test.gd",
     "tests/steer_left_test.gd",
-    "tests/steer_right_test.gd"
+    "tests/steer_right_test.gd",
+    "tests/river_flow_test.gd"
   ],
   "web_tests": [
     "tests/title_web.js",
     "tests/play_web.js",
     "tests/steer_left_web.js",
-    "tests/steer_right_web.js"
+    "tests/steer_right_web.js",
+    "tests/river_flow_web.js"
   ],
   "itch": "https://hprewa.itch.io/boat-cat",
   "pending": [
-    "tests/river_flow_test.gd",
     "tests/catch_fish_test.gd",
     "tests/hit_rock_test.gd",
     "tests/speed_up_test.gd",

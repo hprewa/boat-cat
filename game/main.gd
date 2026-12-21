@@ -1,7 +1,7 @@
 extends Node2D
 # Boat Cat's walking skeleton (stage 3), from design.md: the title, then play, with the cat in its
 # boat on the river, `move_left` and `move_right` steering it, and every value of the brief
-# published. The river's flow, the fish, the rocks, the speed-up, and winning and losing come in stage 4,
+# published, and the river carrying the boat downstream. The fish, the rocks, the speed-up, and winning and losing come in stage 4,
 # one pending test at a time.
 
 const TITLE_FRAMES := 90  # a second and a half of title, then play starts by itself
@@ -26,6 +26,8 @@ var lives := 3
 
 func _physics_process(delta):
 	frames += 1
+	if screen == "play":
+		distance += speed * delta  # the river carries the boat downstream
 	if screen == "title" and frames >= TITLE_FRAMES:
 		screen = "play"
 	if screen == "play":
@@ -41,7 +43,7 @@ func _physics_process(delta):
 		"screen": screen,
 		"session_active": screen == "play",
 		"input_enabled": screen == "play",
-		"progress": {"boat_x": snappedf(boat_x, 0.1), "distance": distance, "river_length": RIVER_LENGTH,
+		"progress": {"boat_x": snappedf(boat_x, 0.1), "distance": snappedf(distance, 0.01), "river_length": RIVER_LENGTH,
 			"speed": speed, "next_rock_x": next_rock_x, "next_fish_x": next_fish_x, "fish": fish,
 			"lives": lives},
 	})
