@@ -7,9 +7,9 @@ what each part builds; DECISIONS.md has the reasons.
 
 ## Now
 
-- Last step: a fix to the play test's web twin (this pull request).
-- Next step: 2.4's next pass: the river carries the boat downstream.
-- Waiting on poclooker-lgtm: approve the fix to the play test's web twin by merging this pull request; then pass 2, the river.
+- Last step: 2.4 Stage 4 Feature loop, pass 2: the river carries the boat (this pull request).
+- Next step: 2.4's next pass: a fish that reaches the boat is caught.
+- Waiting on poclooker-lgtm: play the dev build and watch the distance count up, on a phone too, and merge this pull request.
 - Dev builds: https://hprewa.github.io/boat-cat/ lists every branch's build.
 - Runs: https://hprewa.github.io/boat-cat/evaluator/ has every CI run.
 - Prod: https://hprewa.itch.io/boat-cat serves 207537d, the hello world.
@@ -37,5 +37,6 @@ Status: in progress. Done when, and poclooker-lgtm's gate: PLAN.md.
   - Pull request #5. The hello world's scene gives way to Boat Cat's skeleton, in shapes: a 1280 by 720 river with banks, the boat with the cat in it, the title for a second and a half, then play; `move_left` (the left arrow or A, or a finger or the mouse on the left half) steers the boat to the left edge, 80; every progress value of design.md is published, at its starting value. `stages.py walking-skeleton` passes: a clean boot, title and play pass, and the 7 still pending fail at their checkpoints. steer_left passes too, as the one control's own mechanic, and moves to `"tests"` with title and play. poclooker-lgtm approved it and merged 2026-12-21 (8a80119), with green CI.
 - [ ] 2.4 Stage 4 Feature loop: one mechanic a step, the next pending test each time; each pass adds its evidence line here, and the one that leaves nothing pending ticks it
   - Pass 1, pull request #6: "Holding `move_right` steers the boat right". `move_right` (the right arrow or D, or a finger or the mouse on the right half) steers the boat to the right edge, 1200, the same way and speed as left. steer_right passes and moves to `"tests"`; `stages.py feature-loop` passes: 4 of 10 mechanics built, the 6 pending fail at their checkpoints. Merged 2026-12-21 (75b0a75), with green CI.
-  - A fix to stage 2's tests, its own step: play_web.js read `progress.distance === 0` at READY, which a browser, reading the state every few frames, misses once the river flows (pass 2's CI saw 87.5). It now takes a distance under one second of sailing, `progress.distance < progress.speed`; play_test.gd, which reads every frame, keeps 0.
+  - A fix to stage 2's tests, its own step, pull request #8: play_web.js read `progress.distance === 0` at READY, which a browser, reading the state every few frames, misses once the river flows (pass 2's CI saw 87.5). It now takes a distance under one second of sailing, `progress.distance < progress.speed`; play_test.gd, which reads every frame, keeps 0. Merged 2026-12-21 (50282eb), with green CI.
+  - Pass 2, this pull request: "The river carries the boat downstream". During play, `progress.distance` rises by `progress.speed`, 10 metres a second, and the top line counts the metres. river_flow passes and moves to `"tests"`; `stages.py feature-loop` passes: 5 of 10 mechanics built, the 5 pending fail at their checkpoints.
 - [ ] 2.5 Gate: poclooker-lgtm plays the whole game
