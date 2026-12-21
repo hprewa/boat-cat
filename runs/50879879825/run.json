@@ -1,0 +1,20 @@
+{
+ "run_id": "50879879825",
+ "attempt": 1,
+ "repo": "hprewa/boat-cat",
+ "branch": "main",
+ "commit": "cdda28c6ba4c9e5a8601897d1dd8007bfe44abb2",
+ "ludwright": "hprewa/ludwright@f8e984d8b1b7e1fa1be8820ee60280e59e1e5af1",
+ "jobs": {
+  "tests": "success",
+  "web": "success",
+  "dev": "success"
+ },
+ "dev_url": "https://hprewa.github.io/boat-cat/dev/main/",
+ "url": "https://github.com/hprewa/boat-cat/actions/runs/50879879825",
+ "recorded": "2026-12-21 19:28 UTC",
+ "verdict": "BLOCKED",
+ "reason": "no test ran",
+ "tests": [],
+ "web": []
+}
