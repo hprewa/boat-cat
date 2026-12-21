@@ -1,0 +1,18 @@
+name: ludwright
+
+# Ludwright's checks and deploys for Boat Cat (hprewa/ludwright, .github/workflows/game.yml), at a
+# pinned Ludwright commit: the game's tests, a web export, a dev build on GitHub Pages for every
+# branch, and prod on itch.io for main. ludwright.json says where the game, its tests and its
+# itch.io page are. To use a newer Ludwright, a step of its own changes the commit after the @.
+on:
+  push:
+    branches-ignore: [gh-pages]
+  workflow_dispatch:
+
+jobs:
+  game:
+    uses: hprewa/ludwright/.github/workflows/game.yml@f8e984d8b1b7e1fa1be8820ee60280e59e1e5af1
+    permissions:
+      contents: write
+    secrets:
+      BUTLER_API_KEY: ${{ secrets.BUTLER_API_KEY }}
