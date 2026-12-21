@@ -7,9 +7,9 @@ what each part builds; DECISIONS.md has the reasons.
 
 ## Now
 
-- Last step: 2.2 Stage 2 Tests first (this pull request).
-- Next step: 2.3 Stage 3 Walking skeleton.
-- Waiting on poclooker-lgtm: check that the tests play the game the way you would, and merge this pull request: the merge approves the tests.
+- Last step: 2.3 Stage 3 Walking skeleton (this pull request).
+- Next step: 2.4 Stage 4 Feature loop.
+- Waiting on poclooker-lgtm: play the dev build for 30 seconds, on a phone too, and merge this pull request: the merge approves the skeleton.
 - Dev builds: https://hprewa.github.io/boat-cat/ lists every branch's build.
 - Runs: https://hprewa.github.io/boat-cat/evaluator/ has every CI run.
 - Prod: https://hprewa.itch.io/boat-cat serves 207537d, the hello world.
@@ -32,7 +32,8 @@ Status: in progress. Done when, and poclooker-lgtm's gate: PLAN.md.
 - [x] 2.1 Stage 1 Brief: the game's one-page design, design.md, from the idea in plain words
   - Pull request #3. design.md from poclooker-lgtm's idea, "a 2d game in which a cat is sitting in the boat and we can move it left and right on a river", with the usual answers to the brief's seven questions (they said "you pick"), each marked *(guessed)*: reach the dock at 600 metres to win, 3 lives lost to rocks, fish for score, the river speeding up from 200 metres. `stages.py brief` passes: 2 controls, 9 published values, 10 mechanics with checks. poclooker-lgtm approved it and merged 2026-12-21 (207537d), with green CI; prod serves 207537d.
 - [x] 2.2 Stage 2 Tests first: a test and its web twin for each mechanic of the brief, all pending
-  - This pull request. A headless test and its web twin for each of design.md's 10 mechanics, in its order (title, play, steer_left, steer_right, river_flow, catch_fish, hit_rock, speed_up, win, lose), with the steering they share in tests/boat.gd and tests/boat.js; all 10 pending in ludwright.json, and the hello world's test and twin taken out. `stages.py tests-first` passes: title fails at START, the other 9 at READY, as they should on the hello world.
-- [ ] 2.3 Stage 3 Walking skeleton: the game's first code, booting clean, with the player, one control and every value of the brief published
+  - Pull request #4. A headless test and its web twin for each of design.md's 10 mechanics, in its order (title, play, steer_left, steer_right, river_flow, catch_fish, hit_rock, speed_up, win, lose), with the steering they share in tests/boat.gd and tests/boat.js; all 10 pending in ludwright.json, and the hello world's test and twin taken out. `stages.py tests-first` passes: title fails at START, the other 9 at READY, as they should on the hello world. poclooker-lgtm approved them and merged 2026-12-21 (cdda28c), with green CI.
+- [x] 2.3 Stage 3 Walking skeleton: the game's first code, booting clean, with the player, one control and every value of the brief published
+  - This pull request. The hello world's scene gives way to Boat Cat's skeleton, in shapes: a 1280 by 720 river with banks, the boat with the cat in it, the title for a second and a half, then play; `move_left` (the left arrow or A, or a finger or the mouse on the left half) steers the boat to the left edge, 80; every progress value of design.md is published, at its starting value. `stages.py walking-skeleton` passes: a clean boot, title and play pass, and the 7 still pending fail at their checkpoints. steer_left passes too, as the one control's own mechanic, and moves to `"tests"` with title and play.
 - [ ] 2.4 Stage 4 Feature loop: one mechanic a step, the next pending test each time; each pass adds its evidence line here, and the one that leaves nothing pending ticks it
 - [ ] 2.5 Gate: poclooker-lgtm plays the whole game
