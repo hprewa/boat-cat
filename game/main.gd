@@ -1,21 +1,49 @@
 extends Node2D
-# The hello world a game made with Ludwright starts from (its onboarding, stage 0): one screen
-# that says hello, and the state its test reads (Ludwright's contract/CONTRACT.md). Onboarding's
-# last step changes the greeting; the walking skeleton (stage 3) replaces this with the game.
+# Boat Cat's walking skeleton (stage 3), from design.md: the title, then play, with the cat in its
+# boat on the river, `move_left` steering it, and every value of the brief published. The river's
+# flow, `move_right`, the fish, the rocks, the speed-up, and winning and losing come in stage 4,
+# one pending test at a time.
 
-const GREETING := "Boat Cat is setting sail!"
+const TITLE_FRAMES := 90  # a second and a half of title, then play starts by itself
+const STEER_SPEED := 600.0  # how fast the boat steers across the river, in pixels a second
+const LEFT_EDGE := 80.0  # the river's edges, as the brief says
+const RIGHT_EDGE := 1200.0
+const RIVER_LENGTH := 600.0  # metres to the dock
+const START_SPEED := 10.0  # metres a second
+
+var frames := 0
+var screen := "title"
+var boat_x := 640.0
+var distance := 0.0
+var speed := START_SPEED
+var next_rock_x := 640.0  # no rocks yet, so the middle
+var next_fish_x := 640.0  # no fish yet, so the middle
+var fish := 0
+var lives := 3
 
 @onready var state = $WrightState
 
 
-func _ready():
-	$Greeting.text = GREETING
-
-
-func _physics_process(_delta):
+func _physics_process(delta):
+	frames += 1
+	if screen == "title" and frames >= TITLE_FRAMES:
+		screen = "play"
+	if screen == "play" and holding_left():
+		boat_x = clampf(boat_x - STEER_SPEED * delta, LEFT_EDGE, RIGHT_EDGE)
+	$Boat.position.x = boat_x - $Boat.size.x / 2
+	$Label.text = "Boat Cat" if screen == "title" else "Fish %d   Lives %d   %d of %d m" % [fish, lives, distance, RIVER_LENGTH]
 	state.publish({
-		"screen": "hello",
-		"session_active": false,
-		"input_enabled": false,
-		"progress": {},
+		"screen": screen,
+		"session_active": screen == "play",
+		"input_enabled": screen == "play",
+		"progress": {"boat_x": snappedf(boat_x, 0.1), "distance": distance, "river_length": RIVER_LENGTH,
+			"speed": speed, "next_rock_x": next_rock_x, "next_fish_x": next_fish_x, "fish": fish,
+			"lives": lives},
 	})
+
+
+# The left arrow or A, or a finger or the mouse held on the left half of the game.
+func holding_left() -> bool:
+	if Input.is_action_pressed("move_left"):
+		return true
+	return Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT) and get_viewport().get_mouse_position().x < 640.0

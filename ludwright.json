@@ -1,12 +1,17 @@
 {
   "game": "game",
-  "tests": [],
-  "web_tests": [],
-  "itch": "https://hprewa.itch.io/boat-cat",
-  "pending": [
+  "tests": [
     "tests/title_test.gd",
     "tests/play_test.gd",
-    "tests/steer_left_test.gd",
+    "tests/steer_left_test.gd"
+  ],
+  "web_tests": [
+    "tests/title_web.js",
+    "tests/play_web.js",
+    "tests/steer_left_web.js"
+  ],
+  "itch": "https://hprewa.itch.io/boat-cat",
+  "pending": [
     "tests/steer_right_test.gd",
     "tests/river_flow_test.gd",
     "tests/catch_fish_test.gd",
