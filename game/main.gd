@@ -1,7 +1,7 @@
 extends Node2D
 # Boat Cat's walking skeleton (stage 3), from design.md: the title, then play, with the cat in its
-# boat on the river, `move_left` steering it, and every value of the brief published. The river's
-# flow, `move_right`, the fish, the rocks, the speed-up, and winning and losing come in stage 4,
+# boat on the river, `move_left` and `move_right` steering it, and every value of the brief
+# published. The river's flow, the fish, the rocks, the speed-up, and winning and losing come in stage 4,
 # one pending test at a time.
 
 const TITLE_FRAMES := 90  # a second and a half of title, then play starts by itself
@@ -28,8 +28,13 @@ func _physics_process(delta):
 	frames += 1
 	if screen == "title" and frames >= TITLE_FRAMES:
 		screen = "play"
-	if screen == "play" and holding_left():
-		boat_x = clampf(boat_x - STEER_SPEED * delta, LEFT_EDGE, RIGHT_EDGE)
+	if screen == "play":
+		var steer := 0.0
+		if holding_left():
+			steer -= 1.0
+		if holding_right():
+			steer += 1.0
+		boat_x = clampf(boat_x + steer * STEER_SPEED * delta, LEFT_EDGE, RIGHT_EDGE)
 	$Boat.position.x = boat_x - $Boat.size.x / 2
 	$Label.text = "Boat Cat" if screen == "title" else "Fish %d   Lives %d   %d of %d m" % [fish, lives, distance, RIVER_LENGTH]
 	state.publish({
@@ -47,3 +52,10 @@ func holding_left() -> bool:
 	if Input.is_action_pressed("move_left"):
 		return true
 	return Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT) and get_viewport().get_mouse_position().x < 640.0
+
+
+# The right arrow or D, or a finger or the mouse held on the right half of the game.
+func holding_right() -> bool:
+	if Input.is_action_pressed("move_right"):
+		return true
+	return Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT) and get_viewport().get_mouse_position().x >= 640.0
